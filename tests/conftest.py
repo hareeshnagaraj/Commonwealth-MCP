@@ -17,6 +17,7 @@ import pytest
 from commonwealth.adapters.arcgis import ArcGISAdapter
 from commonwealth.adapters.base import TTLCache
 from commonwealth.adapters.virginia_law import VirginiaLawAdapter
+from commonwealth.adapters.geocoder import GeocoderAdapter
 from commonwealth.core.jurisdiction import JurisdictionTable
 from commonwealth.core.registry import SourceManifest, SourceRegistry
 from commonwealth.runtime import PROJECT_ROOT, SOURCES_DIR, RuntimeContext
@@ -120,10 +121,12 @@ def load_all_recordings() -> list[dict]:
 def build_ctx(extra_manifests: list[SourceManifest] | None = None,
               extra_exchanges: list[dict] | None = None,
               fetcher: object | None = None,
-              civic_fetcher: object | None = None) -> RuntimeContext:
+              civic_fetcher: object | None = None,
+              geocoder_fetcher: object | None = None) -> RuntimeContext:
     exchanges = load_all_recordings() + list(extra_exchanges or [])
     replay = fetcher or ReplayFetcher(exchanges)
     civic_replay = civic_fetcher or HtmlReplayFetcher(load_civic_pages())
+    geocoder_replay = geocoder_fetcher or replay
     real = SourceRegistry.load(SOURCES_DIR)
     manifests = list(real.manifests.values()) + list(extra_manifests or [])
     registry = SourceRegistry(manifests, real.capability_vocab, real.revision)
@@ -131,7 +134,8 @@ def build_ctx(extra_manifests: list[SourceManifest] | None = None,
         sources=registry,
         jurisdictions=JurisdictionTable.load(SOURCES_DIR / "jurisdictions"),
         arcgis=ArcGISAdapter(fetcher=replay, cache=TTLCache()),
-        virginia_law=VirginiaLawAdapter(fetcher=civic_replay))
+        virginia_law=VirginiaLawAdapter(fetcher=civic_replay),
+        geocoder=GeocoderAdapter(fetcher=geocoder_replay, cache=TTLCache()))
 
 
 @pytest.fixture()

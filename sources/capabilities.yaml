@@ -13,3 +13,5 @@ capabilities:
     description: >
       Get a jurisdiction's official boundary polygon and identity
       attributes (FIPS, GNIS, area, jurisdiction type).
+  - id: address.resolve
+    description: Resolve a Virginia street address to candidate coordinates for downstream jurisdiction lookup.

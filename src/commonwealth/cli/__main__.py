@@ -88,6 +88,20 @@ def cmd_doctor(args: argparse.Namespace) -> int:
                     except CommonwealthError as err:
                         print(f"✗ live {m.id}/{layer}: {err.code}: {err}")
                         problems += 1
+            elif m.adapter.type == "arcgis_geocoder":
+                known = m.health.expect.get("address", "12000 Government Center Pkwy, Fairfax, VA")
+                minimum = int(m.health.expect.get("min_candidates", 1))
+                try:
+                    res = asyncio.run(ctx.geocoder.candidates(m, known))
+                    count = len(res.candidates)
+                    healthy = count >= minimum
+                    mark = "✓" if healthy else "✗"
+                    print(f"{mark} live {m.id}: {count} candidate(s) for known address {known!r} (min {minimum})")
+                    if not healthy:
+                        problems += 1
+                except CommonwealthError as err:
+                    print(f"✗ live {m.id}: {err.code}: {err}")
+                    problems += 1
             elif m.adapter.type == "virginia_law":
                 known = m.health.expect.get("known_section")
                 try:

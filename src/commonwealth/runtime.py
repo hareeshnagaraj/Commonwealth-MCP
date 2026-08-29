@@ -10,6 +10,7 @@ from . import __version__
 from .adapters import ADAPTER_VERSIONS
 from .adapters.arcgis import ArcGISAdapter
 from .adapters.virginia_law import VirginiaLawAdapter
+from .adapters.geocoder import GeocoderAdapter
 from .core.audit import AuditLog
 from .core.jurisdiction import JurisdictionTable
 from .core.registry import SourceRegistry
@@ -35,6 +36,7 @@ class RuntimeContext:
     jurisdictions: JurisdictionTable
     arcgis: ArcGISAdapter
     virginia_law: VirginiaLawAdapter = field(default_factory=VirginiaLawAdapter)
+    geocoder: GeocoderAdapter = field(default_factory=GeocoderAdapter)
     server_name: str = "commonwealth"
     server_version: str = __version__
     adapters: dict[str, str] = field(
@@ -57,11 +59,13 @@ class RuntimeContext:
 
 def load_context(sources_dir: Path | None = None,
                  arcgis: ArcGISAdapter | None = None,
-                 virginia_law: VirginiaLawAdapter | None = None
+                 virginia_law: VirginiaLawAdapter | None = None,
+                 geocoder: GeocoderAdapter | None = None
                  ) -> RuntimeContext:
     root = sources_dir or SOURCES_DIR
     return RuntimeContext(
         sources=SourceRegistry.load(root),
         jurisdictions=JurisdictionTable.load(root / "jurisdictions"),
         arcgis=arcgis or ArcGISAdapter(),
-        virginia_law=virginia_law or VirginiaLawAdapter())
+        virginia_law=virginia_law or VirginiaLawAdapter(),
+        geocoder=geocoder or GeocoderAdapter())

@@ -1,12 +1,12 @@
 {
  "version": "0.1.0.dev0",
- "registry_revision": "2026-08-28",
+ "registry_revision": "2026-08-29",
  "counts": {
   "servers": 1,
-  "tools": 8,
+  "tools": 9,
   "packages": 3,
-  "sources": 6,
-  "capabilities": 4,
+  "sources": 7,
+  "capabilities": 5,
   "jurisdictions": 14,
   "trap_pairs": 4
  },
@@ -19,11 +19,18 @@
    "description": "Get the text of a Code of Virginia section by its citation (e.g. '1-500', '18.2-57'). Direct lookup only \u2014 this is not a full-text search; the caller must already know or have found the section number. Results carry the section's own citation history exactly as published, with a link to the live page. A missing section (repealed, renumbered, or never existed) returns found=False, not an error."
   },
   {
+   "name": "geo.resolve_address",
+   "package": "geo",
+   "toolset": "default",
+   "contract_version": "1",
+   "description": "Resolve a Virginia street address to candidate lon/lat coordinates, then run jurisdiction resolution for each candidate. Screening/routing only: the geocoder is an official statewide locator, not a legal situs determination; every candidate carries score and provenance."
+  },
+  {
    "name": "geo.find_parcel",
    "package": "geo",
    "toolset": "default",
    "contract_version": "1",
-   "description": "Find parcel records in a Virginia jurisdiction by parcel PIN or by a lon/lat point. Pass the user's jurisdiction string as given \u2014 resolution and its ambiguities are handled here, and candidate lists must go back to the user unchosen. Results carry provenance and coverage; an empty result with coverage.registry='none' means Commonwealth has no source there, not that no parcel exists. Not for street addresses yet (no geocoding in this release)."
+   "description": "Find parcel records in a Virginia jurisdiction by parcel PIN or by a lon/lat point. Pass the user's jurisdiction string as given \u2014 resolution and its ambiguities are handled here, and candidate lists must go back to the user unchosen. Results carry provenance and coverage; an empty result with coverage.registry='none' means Commonwealth has no source there, not that no parcel exists. For street addresses, call geo.resolve_address first and pass its lon/lat."
   },
   {
    "name": "geo.find_zoning",
@@ -44,7 +51,7 @@
    "package": "registry",
    "toolset": "discovery-min",
    "contract_version": "2",
-   "description": "Resolve a Virginia jurisdiction from a name, alias, or FIPS code, or from a lon/lat point by point-in-polygon against official boundaries. Use FIRST whenever a place is named or a coordinate is given: Virginia has independent cities that are not inside the counties sharing their names (Fairfax City is not in Fairfax County), and towns that sit inside a county so BOTH governments apply \u2014 read layered_authorities, do not assume the resolved leaf answers everything. Pass `query` OR lon/lat, never both. If the result carries candidates with requires_user_choice, present them to the user and never pick one yourself. Not for street addresses yet (no geocoding in this release)."
+   "description": "Resolve a Virginia jurisdiction from a name, alias, or FIPS code, or from a lon/lat point by point-in-polygon against official boundaries. Use FIRST whenever a place is named or a coordinate is given: Virginia has independent cities that are not inside the counties sharing their names (Fairfax City is not in Fairfax County), and towns that sit inside a county so BOTH governments apply \u2014 read layered_authorities, do not assume the resolved leaf answers everything. Pass `query` OR lon/lat, never both. If the result carries candidates with requires_user_choice, present them to the user and never pick one yourself. For street addresses, call geo.resolve_address first; this tool accepts names, FIPS, or lon/lat."
   },
   {
    "name": "registry.search_sources",
@@ -141,6 +148,24 @@
    ]
   },
   {
+   "id": "va-vgin-address-geocoder",
+   "name": "Virginia Composite Address Locator (VGIN)",
+   "jurisdiction": "va",
+   "publisher": "Virginia Geographic Information Network (VGIN), part of the Virginia Department of Emergency Management",
+   "authority_level": "official_secondary",
+   "capabilities": [
+    "address.resolve"
+   ],
+   "data_classification": "open",
+   "declared_state": "active",
+   "terms_url": "https://vgin.vdem.virginia.gov/",
+   "known_limitations": [
+    "Address matches are locator candidates, not legal situs determinations.",
+    "The service exposes no layer-level data vintage; only retrieval time is known.",
+    "Candidate score is publisher-provided and should be shown, not treated as truth."
+   ]
+  },
+  {
    "id": "va-vgin-admin-boundaries",
    "name": "Virginia Administrative Boundaries (VGIN)",
    "jurisdiction": "va",
@@ -182,6 +207,7 @@
   }
  ],
  "capabilities": [
+  "address.resolve",
   "boundary.lookup",
   "code_section.lookup",
   "parcel.lookup",
@@ -212,9 +238,9 @@
   ]
  ],
  "profiles": {
-  "default": 5,
-  "discovery": 8,
-  "all": 8
+  "default": 6,
+  "discovery": 9,
+  "all": 9
  },
  "skills": [
   {
@@ -426,6 +452,95 @@
   }
  ],
  "capability_coverage": {
+  "address.resolve": {
+   "covered": [
+    {
+     "jurisdiction": "va",
+     "sources": [
+      "va-vgin-address-geocoder"
+     ]
+    },
+    {
+     "jurisdiction": "va:charles-city-county",
+     "sources": [
+      "va-vgin-address-geocoder"
+     ]
+    },
+    {
+     "jurisdiction": "va:craig-county",
+     "sources": [
+      "va-vgin-address-geocoder"
+     ]
+    },
+    {
+     "jurisdiction": "va:fairfax-city",
+     "sources": [
+      "va-vgin-address-geocoder"
+     ]
+    },
+    {
+     "jurisdiction": "va:fairfax-county",
+     "sources": [
+      "va-vgin-address-geocoder"
+     ]
+    },
+    {
+     "jurisdiction": "va:franklin-city",
+     "sources": [
+      "va-vgin-address-geocoder"
+     ]
+    },
+    {
+     "jurisdiction": "va:franklin-county",
+     "sources": [
+      "va-vgin-address-geocoder"
+     ]
+    },
+    {
+     "jurisdiction": "va:loudoun-county",
+     "sources": [
+      "va-vgin-address-geocoder"
+     ]
+    },
+    {
+     "jurisdiction": "va:prince-george-county",
+     "sources": [
+      "va-vgin-address-geocoder"
+     ]
+    },
+    {
+     "jurisdiction": "va:richmond-city",
+     "sources": [
+      "va-vgin-address-geocoder"
+     ]
+    },
+    {
+     "jurisdiction": "va:richmond-county",
+     "sources": [
+      "va-vgin-address-geocoder"
+     ]
+    },
+    {
+     "jurisdiction": "va:roanoke-city",
+     "sources": [
+      "va-vgin-address-geocoder"
+     ]
+    },
+    {
+     "jurisdiction": "va:roanoke-county",
+     "sources": [
+      "va-vgin-address-geocoder"
+     ]
+    },
+    {
+     "jurisdiction": "va:vienna-town",
+     "sources": [
+      "va-vgin-address-geocoder"
+     ]
+    }
+   ],
+   "gaps": []
+  },
   "boundary.lookup": {
    "covered": [
     {

@@ -21,6 +21,7 @@ from ..core.jurisdiction import Jurisdiction, JurisdictionKind
 from ..core.registry import SourceManifest
 from ..core.toolreg import ToolRegistry, ToolSpec
 from ..runtime import RuntimeContext
+from .registry import resolve_jurisdiction
 
 GEO_TOOLS = ToolRegistry(package="geo")
 
@@ -328,6 +329,59 @@ async def find_zoning(ctx: RuntimeContext, jurisdiction: str,
     return b.build(data, coverage)
 
 
+async def resolve_address(ctx: RuntimeContext, address: str) -> Envelope:
+    """Resolve a Virginia street address to candidate coordinates and jurisdictions."""
+    b = _builder(ctx, "geo.resolve_address")
+    selected = ctx.sources.select("address.resolve", ["va"])
+    registry_dim, gaps = selection_coverage(ctx.sources, "address.resolve", ["va"], selected)
+    if not selected:
+        return b.build({"address": address, "candidates": [], "note": "No address geocoder source is registered."},
+                       Coverage(registry=registry_dim, execution=ExecutionCoverage.complete,
+                                pagination=PaginationCoverage.complete, result=ResultCoverage.empty,
+                                jurisdictions_unavailable=gaps))
+    blocks = []
+    failures = []
+    for m in selected:
+        try:
+            q = await ctx.geocoder.candidates(m, address)
+        except CommonwealthError as err:
+            failures.append(failure(m.id, err.code, str(err)))
+            continue
+        src_ref = b.add_source(
+            source_id=m.id, publisher=m.publisher.agency, system=m.adapter.type,
+            dataset=m.name, jurisdiction=m.jurisdiction,
+            authority_level=m.publisher.authority_level, access_path=AccessPath.cache if q.from_cache else AccessPath.live,
+            source_updated_at=None, retrieved_at=q.retrieved_at, cache_age_seconds=q.cache_age_seconds)
+        for c in q.candidates:
+            ev = b.add_evidence(source_ref=src_ref, record_id=c.record_id, retrieved_at=q.retrieved_at,
+                                transformations=["ArcGIS GeocodeServer findAddressCandidates", "score-filtered candidate"],
+                                payload_hash=q.payload_hash())
+            resolved = await resolve_jurisdiction(ctx, lon=c.lon, lat=c.lat)
+            blocks.append({
+                "source_ref": src_ref, "evidence_ref": ev, "address": c.address,
+                "score": c.score, "lon": c.lon, "lat": c.lat,
+                "jurisdiction_resolution": resolved.data,
+                "jurisdiction_coverage": resolved.coverage.model_dump(mode="json"),
+            })
+    total = len(blocks)
+    execution = ExecutionCoverage.complete if not failures else ExecutionCoverage.failed if not blocks else ExecutionCoverage.partial
+    return b.build({"input": address, "candidates": blocks, "record_count": total},
+                   Coverage(registry=registry_dim, execution=execution,
+                            pagination=PaginationCoverage.complete, result=result_dim(total),
+                            jurisdictions_searched=["va"] if selected else [],
+                            jurisdictions_unavailable=gaps, source_failures=failures,
+                            known_limitations=sorted({lim for m in selected for lim in m.coverage.known_limitations})))
+
+
+
+GEO_TOOLS.register(ToolSpec(
+    name="geo.resolve_address",
+    description=(
+        "Resolve a Virginia street address to candidate lon/lat coordinates, "
+        "then run jurisdiction resolution for each candidate. Screening/routing "
+        "only: the geocoder is an official statewide locator, not a legal situs "
+        "determination; every candidate carries score and provenance."),
+    toolset="default", contract_version="1", fn=resolve_address))
 GEO_TOOLS.register(ToolSpec(
     name="geo.find_parcel",
     description=(
@@ -336,8 +390,8 @@ GEO_TOOLS.register(ToolSpec(
         "resolution and its ambiguities are handled here, and candidate "
         "lists must go back to the user unchosen. Results carry provenance "
         "and coverage; an empty result with coverage.registry='none' means "
-        "Commonwealth has no source there, not that no parcel exists. Not "
-        "for street addresses yet (no geocoding in this release)."),
+        "Commonwealth has no source there, not that no parcel exists. For "
+        "street addresses, call geo.resolve_address first and pass its lon/lat."),
     toolset="default", contract_version="1", fn=find_parcel))
 GEO_TOOLS.register(ToolSpec(
     name="geo.find_zoning",
