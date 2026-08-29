@@ -22,8 +22,9 @@ async def test_every_tool_has_output_schema_and_stable_order(server):
     assert first == second, "tools/list must be deterministic"
     assert first == ["registry.resolve_jurisdiction", "registry.search_sources",
                      "registry.describe_source", "registry.source_status",
-                     "geo.find_parcel", "geo.find_zoning",
-                     "geo.find_boundaries", "civic.get_code_section"], (
+                     "geo.resolve_address", "geo.find_parcel",
+                     "geo.find_zoning", "geo.find_boundaries",
+                     "civic.get_code_section"], (
         "registration order changed — that is a contract change, make it "
         "deliberately")
     async with Client(server) as client:

@@ -1,0 +1,1731 @@
+{
+  "exchanges": [
+    {
+      "params": {
+        "SingleLine": "12000 Government Center Pkwy, Fairfax, VA",
+        "f": "json",
+        "maxLocations": "5",
+        "outFields": "Loc_name,Match_addr,Addr_type,City,Subregion,Region,Postal",
+        "outSR": "4326"
+      },
+      "response": {
+        "candidates": [
+          {
+            "address": "12000 GOVERNMENT CENTER PKWY, FAIRFAX, VA, 22030",
+            "attributes": {
+              "Addr_type": "PointAddress",
+              "City": "FAIRFAX",
+              "Loc_name": "AddressPoint",
+              "Match_addr": "12000 GOVERNMENT CENTER PKWY, FAIRFAX, VA, 22030",
+              "Postal": "22030",
+              "Region": "VA",
+              "Subregion": "Fairfax County"
+            },
+            "extent": {
+              "xmax": -77.356007926644,
+              "xmin": -77.358007926644,
+              "ymax": 38.854964296166,
+              "ymin": 38.852964296166
+            },
+            "location": {
+              "x": -77.357007926644,
+              "y": 38.853964296166
+            },
+            "score": 100
+          },
+          {
+            "address": "12000 GOVERNMENT CENTER PKWY, FAIRFAX, VA, 22030",
+            "attributes": {
+              "Addr_type": "StreetAddress",
+              "City": "FAIRFAX",
+              "Loc_name": "RoadCenterline",
+              "Match_addr": "12000 GOVERNMENT CENTER PKWY, FAIRFAX, VA, 22030",
+              "Postal": "22030",
+              "Region": "VA",
+              "Subregion": "51059"
+            },
+            "extent": {
+              "xmax": -77.358786171941,
+              "xmin": -77.360786171941,
+              "ymax": 38.854133390622,
+              "ymin": 38.852133390622
+            },
+            "location": {
+              "x": -77.359786171941,
+              "y": 38.853133390622
+            },
+            "score": 100
+          }
+        ],
+        "spatialReference": {
+          "latestWkid": 4326,
+          "wkid": 4326
+        }
+      },
+      "url": "https://vginmaps.vdem.virginia.gov/arcgis/rest/services/Geocoding/VGIN_Composite_Locator/GeocodeServer/findAddressCandidates"
+    },
+    {
+      "params": {
+        "f": "json",
+        "geometry": "{\"x\": -77.357007926644, \"y\": 38.853964296166, \"spatialReference\": {\"wkid\": 4326}}",
+        "geometryType": "esriGeometryPoint",
+        "inSR": "4326",
+        "outFields": "AREASQMI,GNIS,GSOURCE,JURISTYPE,LADOPT,LASTUPDATE,NAME,NAMELSAD,OBJECTID,STCOFIPS",
+        "resultRecordCount": 50,
+        "returnGeometry": "false",
+        "spatialRel": "esriSpatialRelIntersects"
+      },
+      "response": {
+        "features": [
+          {
+            "attributes": {
+              "AREASQMI": 406.6227962,
+              "GNIS": "1480119",
+              "GSOURCE": "L",
+              "JURISTYPE": "CO",
+              "LADOPT": "Y",
+              "LASTUPDATE": 1722988800000,
+              "NAME": "Fairfax",
+              "NAMELSAD": "Fairfax County",
+              "OBJECTID": 29,
+              "STCOFIPS": "51059"
+            }
+          }
+        ],
+        "fields": [
+          {
+            "alias": "Calculated Square Miles",
+            "name": "AREASQMI",
+            "type": "esriFieldTypeDouble"
+          },
+          {
+            "alias": "GNIS Feature ID",
+            "length": 20,
+            "name": "GNIS",
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Geometry Source",
+            "length": 4,
+            "name": "GSOURCE",
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Jurisdiction Type",
+            "length": 2,
+            "name": "JURISTYPE",
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Local Data Adoption",
+            "length": 1,
+            "name": "LADOPT",
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Last Update",
+            "length": 8,
+            "name": "LASTUPDATE",
+            "type": "esriFieldTypeDate"
+          },
+          {
+            "alias": "Jurisdiction Name",
+            "length": 100,
+            "name": "NAME",
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Jurisdiction Full Name",
+            "length": 100,
+            "name": "NAMELSAD",
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "OBJECTID",
+            "name": "OBJECTID",
+            "type": "esriFieldTypeOID"
+          },
+          {
+            "alias": "State-County FIPS Code",
+            "length": 5,
+            "name": "STCOFIPS",
+            "type": "esriFieldTypeString"
+          }
+        ],
+        "geometryType": "esriGeometryPolygon",
+        "globalIdFieldName": "",
+        "objectIdFieldName": "OBJECTID",
+        "spatialReference": {
+          "latestWkid": 3857,
+          "wkid": 102100
+        }
+      },
+      "url": "https://vginmaps.vdem.virginia.gov/arcgis/rest/services/VA_Base_Layers/VA_Admin_Boundaries/FeatureServer/1/query"
+    },
+    {
+      "params": {
+        "f": "json"
+      },
+      "response": {
+        "advancedEditingCapabilities": {
+          "supportedApplyEditsUploadIDFormats": "JSON",
+          "supportedSqlFormatsInCalculate": [
+            "standard"
+          ],
+          "supportsApplyEditsbyUploadID": true,
+          "supportsAsyncApplyEdits": true
+        },
+        "advancedQueryAnalyticCapabilities": {
+          "supportsAsync": true,
+          "supportsLinearRegression": true,
+          "supportsPercentileAnalytic": true
+        },
+        "advancedQueryCapabilities": {
+          "supportsAdvancedQueryRelated": true,
+          "supportsCountDistinct": true,
+          "supportsCurrentUserQueries": true,
+          "supportsDistinct": true,
+          "supportsHavingClause": true,
+          "supportsLod": false,
+          "supportsOrderBy": true,
+          "supportsPagination": true,
+          "supportsPercentileStatistics": true,
+          "supportsQueryAnalytic": true,
+          "supportsQueryRelatedPagination": true,
+          "supportsQueryWithDatumTransformation": true,
+          "supportsQueryWithDistance": true,
+          "supportsQueryWithLodSR": false,
+          "supportsQueryWithResultType": true,
+          "supportsReturningGeometryCentroid": true,
+          "supportsReturningQueryExtent": true,
+          "supportsSqlExpression": true,
+          "supportsStatistics": true,
+          "supportsTrueCurve": true
+        },
+        "allowGeometryUpdates": true,
+        "allowTrueCurvesUpdates": true,
+        "archivingInfo": {
+          "startArchivingMoment": -1,
+          "supportsQueryWithHistoricMoment": false
+        },
+        "bigIntegerRestrictedTo53Bits": true,
+        "canScaleSymbols": false,
+        "capabilities": "Query",
+        "cimVersion": "3.3.0",
+        "copyrightText": "Virginia Geographic Information Network (VGIN), and the Census and Localities and Towns submitting data to the project",
+        "currentVersion": 11.3,
+        "dateFieldsTimeReference": {
+          "respectsDaylightSaving": false,
+          "timeZone": "UTC"
+        },
+        "datesInUnknownTimezone": false,
+        "defaultVisibility": true,
+        "description": "The VA_TOWN dataset is a feature class component of the Virginia Administrative Boundaries dataset from the Virginia Geographic Information Network (VGIN). VA_COUNTY represents the best available city and county boundary information to VGIN.VGIN initially sought to develop an improved locality and town boundary dataset in late 2013, spurred by response of the Virginia Administrative Boundaries Workgroup community. The feature class initially started from the locality boundaries from the Census TIGER dataset for Virginia. VGIN solicited input from localities in Virginia through the Road Centerlines data submission process as well as through public forums such as the Virginia Administrative Boundaries Workgroup and VGIN listservs. Data received were analyzed and incorporated into the VA_COUNTY feature class where locality data were a superior representation of the city or county boundary.",
+        "displayField": "NAME",
+        "drawingInfo": {
+          "labelingInfo": null,
+          "renderer": {
+            "authoringInfo": {
+              "colorRamp": {
+                "colorRamps": [
+                  {
+                    "algorithm": "esriCIELabAlgorithm",
+                    "fromColor": [
+                      133,
+                      32,
+                      116,
+                      255
+                    ],
+                    "toColor": [
+                      133,
+                      32,
+                      116,
+                      255
+                    ],
+                    "type": "algorithmic"
+                  },
+                  {
+                    "algorithm": "esriCIELabAlgorithm",
+                    "fromColor": [
+                      78,
+                      150,
+                      33,
+                      255
+                    ],
+                    "toColor": [
+                      78,
+                      150,
+                      33,
+                      255
+                    ],
+                    "type": "algorithmic"
+                  },
+                  {
+                    "algorithm": "esriCIELabAlgorithm",
+                    "fromColor": [
+                      44,
+                      133,
+                      156,
+                      255
+                    ],
+                    "toColor": [
+                      44,
+                      133,
+                      156,
+                      255
+                    ],
+                    "type": "algorithmic"
+                  },
+                  {
+                    "algorithm": "esriCIELabAlgorithm",
+                    "fromColor": [
+                      148,
+                      79,
+                      38,
+                      255
+                    ],
+                    "toColor": [
+                      148,
+                      79,
+                      38,
+                      255
+                    ],
+                    "type": "algorithmic"
+                  },
+                  {
+                    "algorithm": "esriCIELabAlgorithm",
+                    "fromColor": [
+                      38,
+                      44,
+                      163,
+                      255
+                    ],
+                    "toColor": [
+                      38,
+                      44,
+                      163,
+                      255
+                    ],
+                    "type": "algorithmic"
+                  },
+                  {
+                    "algorithm": "esriCIELabAlgorithm",
+                    "fromColor": [
+                      50,
+                      171,
+                      124,
+                      255
+                    ],
+                    "toColor": [
+                      50,
+                      171,
+                      124,
+                      255
+                    ],
+                    "type": "algorithmic"
+                  },
+                  {
+                    "algorithm": "esriCIELabAlgorithm",
+                    "fromColor": [
+                      34,
+                      69,
+                      130,
+                      255
+                    ],
+                    "toColor": [
+                      34,
+                      69,
+                      130,
+                      255
+                    ],
+                    "type": "algorithmic"
+                  },
+                  {
+                    "algorithm": "esriCIELabAlgorithm",
+                    "fromColor": [
+                      176,
+                      60,
+                      85,
+                      255
+                    ],
+                    "toColor": [
+                      176,
+                      60,
+                      85,
+                      255
+                    ],
+                    "type": "algorithmic"
+                  },
+                  {
+                    "algorithm": "esriCIELabAlgorithm",
+                    "fromColor": [
+                      161,
+                      137,
+                      34,
+                      255
+                    ],
+                    "toColor": [
+                      161,
+                      137,
+                      34,
+                      255
+                    ],
+                    "type": "algorithmic"
+                  },
+                  {
+                    "algorithm": "esriCIELabAlgorithm",
+                    "fromColor": [
+                      118,
+                      76,
+                      173,
+                      255
+                    ],
+                    "toColor": [
+                      118,
+                      76,
+                      173,
+                      255
+                    ],
+                    "type": "algorithmic"
+                  },
+                  {
+                    "algorithm": "esriCIELabAlgorithm",
+                    "fromColor": [
+                      130,
+                      72,
+                      57,
+                      255
+                    ],
+                    "toColor": [
+                      130,
+                      72,
+                      57,
+                      255
+                    ],
+                    "type": "algorithmic"
+                  },
+                  {
+                    "algorithm": "esriCIELabAlgorithm",
+                    "fromColor": [
+                      104,
+                      128,
+                      50,
+                      255
+                    ],
+                    "toColor": [
+                      104,
+                      128,
+                      50,
+                      255
+                    ],
+                    "type": "algorithmic"
+                  },
+                  {
+                    "algorithm": "esriCIELabAlgorithm",
+                    "fromColor": [
+                      133,
+                      64,
+                      95,
+                      255
+                    ],
+                    "toColor": [
+                      133,
+                      64,
+                      95,
+                      255
+                    ],
+                    "type": "algorithmic"
+                  }
+                ],
+                "type": "multipart"
+              }
+            },
+            "field1": "JURISTYPE",
+            "fieldDelimiter": ",",
+            "type": "uniqueValue",
+            "uniqueValueGroups": [
+              {
+                "classes": [
+                  {
+                    "description": "County",
+                    "label": "County",
+                    "symbol": {
+                      "color": [
+                        0,
+                        0,
+                        0,
+                        0
+                      ],
+                      "outline": {
+                        "color": [
+                          178,
+                          178,
+                          178,
+                          255
+                        ],
+                        "style": "esriSLSSolid",
+                        "type": "esriSLS",
+                        "width": 5
+                      },
+                      "style": "esriSFSSolid",
+                      "type": "esriSFS"
+                    },
+                    "values": [
+                      [
+                        "CO"
+                      ]
+                    ]
+                  },
+                  {
+                    "description": "City",
+                    "label": "City",
+                    "symbol": {
+                      "color": [
+                        215,
+                        194,
+                        158,
+                        255
+                      ],
+                      "outline": {
+                        "color": [
+                          178,
+                          178,
+                          178,
+                          255
+                        ],
+                        "style": "esriSLSSolid",
+                        "type": "esriSLS",
+                        "width": 5
+                      },
+                      "style": "esriSFSSolid",
+                      "type": "esriSFS"
+                    },
+                    "values": [
+                      [
+                        "CI"
+                      ]
+                    ]
+                  }
+                ],
+                "heading": "Jurisdiction Type"
+              }
+            ],
+            "uniqueValueInfos": [
+              {
+                "label": "County",
+                "symbol": {
+                  "color": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "outline": {
+                    "color": [
+                      178,
+                      178,
+                      178,
+                      255
+                    ],
+                    "style": "esriSLSSolid",
+                    "type": "esriSLS",
+                    "width": 5
+                  },
+                  "style": "esriSFSSolid",
+                  "type": "esriSFS"
+                },
+                "value": "CO"
+              },
+              {
+                "label": "City",
+                "symbol": {
+                  "color": [
+                    215,
+                    194,
+                    158,
+                    255
+                  ],
+                  "outline": {
+                    "color": [
+                      178,
+                      178,
+                      178,
+                      255
+                    ],
+                    "style": "esriSLSSolid",
+                    "type": "esriSLS",
+                    "width": 5
+                  },
+                  "style": "esriSFSSolid",
+                  "type": "esriSFS"
+                },
+                "value": "CI"
+              }
+            ]
+          },
+          "scaleSymbols": true,
+          "transparency": 40
+        },
+        "editFieldsInfo": null,
+        "extent": {
+          "spatialReference": {
+            "falseM": -100000,
+            "falseX": -20037700,
+            "falseY": -30241100,
+            "falseZ": -100000,
+            "latestWkid": 3857,
+            "mTolerance": 0.001,
+            "mUnits": 10000,
+            "wkid": 102100,
+            "xyTolerance": 0.001,
+            "xyUnits": 148923141.92838538,
+            "zTolerance": 0.001,
+            "zUnits": 10000
+          },
+          "xmax": -8372541.849199999,
+          "xmin": -9314711.6198,
+          "ymax": 4788656.0612,
+          "ymin": 4375262.993799999
+        },
+        "fields": [
+          {
+            "alias": "Shape.STArea()",
+            "defaultValue": null,
+            "domain": null,
+            "editable": false,
+            "modelName": "Shape.STArea()",
+            "name": "Shape__Area",
+            "nullable": true,
+            "required": true,
+            "type": "esriFieldTypeDouble"
+          },
+          {
+            "alias": "Shape.STLength()",
+            "defaultValue": null,
+            "domain": null,
+            "editable": false,
+            "modelName": "Shape.STLength()",
+            "name": "Shape__Length",
+            "nullable": true,
+            "required": true,
+            "type": "esriFieldTypeDouble"
+          },
+          {
+            "alias": "OBJECTID",
+            "defaultValue": null,
+            "domain": null,
+            "editable": false,
+            "modelName": "OBJECTID",
+            "name": "OBJECTID",
+            "nullable": false,
+            "type": "esriFieldTypeOID"
+          },
+          {
+            "alias": "State-County FIPS Code",
+            "defaultValue": null,
+            "domain": null,
+            "editable": true,
+            "length": 5,
+            "modelName": "STCOFIPS",
+            "name": "STCOFIPS",
+            "nullable": true,
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "GNIS Feature ID",
+            "defaultValue": null,
+            "domain": null,
+            "editable": true,
+            "length": 20,
+            "modelName": "GNIS",
+            "name": "GNIS",
+            "nullable": true,
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Jurisdiction Name",
+            "defaultValue": null,
+            "domain": null,
+            "editable": true,
+            "length": 100,
+            "modelName": "NAME",
+            "name": "NAME",
+            "nullable": true,
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Jurisdiction Full Name",
+            "defaultValue": null,
+            "domain": null,
+            "editable": true,
+            "length": 100,
+            "modelName": "NAMELSAD",
+            "name": "NAMELSAD",
+            "nullable": true,
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Geometry Source",
+            "defaultValue": null,
+            "domain": {
+              "codedValues": [
+                {
+                  "code": "L",
+                  "name": "Local Government source"
+                },
+                {
+                  "code": "V",
+                  "name": "VGIN & Local Government source"
+                },
+                {
+                  "code": "T",
+                  "name": "U.S. Census Bureau (TIGER) source"
+                }
+              ],
+              "description": "Data Source used in State Feature Class",
+              "mergePolicy": "esriMPTDefaultValue",
+              "name": "GEOMETRY_SOURCE",
+              "splitPolicy": "esriSPTDefaultValue",
+              "type": "codedValue"
+            },
+            "editable": true,
+            "length": 4,
+            "modelName": "GSOURCE",
+            "name": "GSOURCE",
+            "nullable": true,
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Local Data Adoption",
+            "defaultValue": null,
+            "domain": {
+              "codedValues": [
+                {
+                  "code": "N",
+                  "name": "NO"
+                },
+                {
+                  "code": "Y",
+                  "name": "YES"
+                }
+              ],
+              "description": "Yes/No (Char)",
+              "mergePolicy": "esriMPTDefaultValue",
+              "name": "YN_CHAR",
+              "splitPolicy": "esriSPTDuplicate",
+              "type": "codedValue"
+            },
+            "editable": true,
+            "length": 1,
+            "modelName": "LADOPT",
+            "name": "LADOPT",
+            "nullable": true,
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Calculated Square Miles",
+            "defaultValue": null,
+            "domain": null,
+            "editable": true,
+            "modelName": "AREASQMI",
+            "name": "AREASQMI",
+            "nullable": true,
+            "type": "esriFieldTypeDouble"
+          },
+          {
+            "alias": "Last Update",
+            "defaultValue": null,
+            "domain": null,
+            "editable": true,
+            "length": 8,
+            "modelName": "LASTUPDATE",
+            "name": "LASTUPDATE",
+            "nullable": true,
+            "type": "esriFieldTypeDate"
+          },
+          {
+            "alias": "Jurisdiction Type",
+            "defaultValue": null,
+            "domain": {
+              "codedValues": [
+                {
+                  "code": "CI",
+                  "name": "City"
+                },
+                {
+                  "code": "CO",
+                  "name": "County"
+                },
+                {
+                  "code": "TO",
+                  "name": "Town"
+                }
+              ],
+              "description": "Jurisdiction Type",
+              "mergePolicy": "esriMPTDefaultValue",
+              "name": "JURISTYPE",
+              "splitPolicy": "esriSPTDefaultValue",
+              "type": "codedValue"
+            },
+            "editable": true,
+            "length": 2,
+            "modelName": "JURISTYPE",
+            "name": "JURISTYPE",
+            "nullable": true,
+            "type": "esriFieldTypeString"
+          }
+        ],
+        "geometryField": {
+          "alias": "Shape",
+          "defaultValue": null,
+          "domain": null,
+          "editable": true,
+          "modelName": "Shape",
+          "name": "Shape",
+          "nullable": true,
+          "type": "esriFieldTypeGeometry"
+        },
+        "geometryProperties": {
+          "shapeAreaFieldName": "Shape__Area",
+          "shapeLengthFieldName": "Shape__Length",
+          "units": "esriMeters"
+        },
+        "geometryType": "esriGeometryPolygon",
+        "globalIdField": "",
+        "hasAttachments": false,
+        "hasGeometryProperties": true,
+        "hasM": false,
+        "hasMetadata": true,
+        "hasZ": false,
+        "htmlPopupType": "esriServerHTMLPopupTypeAsHTMLText",
+        "id": 1,
+        "infoInEstimates": [
+          "extent",
+          "count"
+        ],
+        "isCoGoEnabled": false,
+        "isDataArchived": false,
+        "isDataBranchVersioned": false,
+        "isDataReplicaTracked": false,
+        "isDataVersioned": false,
+        "maxRecordCount": 2000,
+        "maxRecordCountFactor": 1,
+        "maxScale": 0,
+        "minScale": 0,
+        "name": "Virginia Cities and Counties",
+        "objectIdField": "OBJECTID",
+        "onlyAllowTrueCurveUpdatesByTrueCurveClients": true,
+        "ownershipBasedAccessControlForFeatures": null,
+        "parentLayer": null,
+        "preferredTimeReference": null,
+        "relationships": [],
+        "sourceSpatialReference": {
+          "falseM": 0,
+          "falseX": -20037700,
+          "falseY": -30241100,
+          "falseZ": 0,
+          "latestWkid": 3857,
+          "mTolerance": 0.001,
+          "mUnits": 1,
+          "wkid": 102100,
+          "xyTolerance": 0.001,
+          "xyUnits": 10000,
+          "zTolerance": 0.001,
+          "zUnits": 1
+        },
+        "standardMaxRecordCount": 4000,
+        "standardMaxRecordCountNoGeometry": 32000,
+        "subtypeField": "",
+        "supportedExportFormats": "sqlite,filegdb,shapefile,csv,geojson",
+        "supportedQueryFormats": "JSON, geoJSON, PBF",
+        "supportedSpatialRelationships": [
+          "esriSpatialRelIntersects",
+          "esriSpatialRelContains",
+          "esriSpatialRelCrosses",
+          "esriSpatialRelEnvelopeIntersects",
+          "esriSpatialRelIndexIntersects",
+          "esriSpatialRelOverlaps",
+          "esriSpatialRelTouches",
+          "esriSpatialRelWithin",
+          "esriSpatialRelRelation"
+        ],
+        "supportsASyncCalculate": true,
+        "supportsAdvancedQueries": true,
+        "supportsApplyEditsWithGlobalIds": false,
+        "supportsCalculate": true,
+        "supportsCoordinatesQuantization": true,
+        "supportsDatumTransformation": true,
+        "supportsExceedsLimitStatistics": true,
+        "supportsQuantizationEditMode": true,
+        "supportsRollbackOnFailureParameter": true,
+        "supportsStatistics": true,
+        "supportsValidateSQL": true,
+        "syncCanReturnChanges": false,
+        "templates": [],
+        "tileMaxRecordCount": 4000,
+        "type": "Feature Layer",
+        "typeIdField": "JURISTYPE",
+        "types": [
+          {
+            "domains": {
+              "GSOURCE": {
+                "type": "inherited"
+              },
+              "JURISTYPE": {
+                "type": "inherited"
+              },
+              "LADOPT": {
+                "type": "inherited"
+              }
+            },
+            "id": "CO",
+            "name": "County",
+            "templates": [
+              {
+                "description": "",
+                "drawingTool": "esriFeatureEditToolPolygon",
+                "name": "County",
+                "prototype": {
+                  "attributes": {
+                    "AREASQMI": null,
+                    "GNIS": null,
+                    "GSOURCE": null,
+                    "JURISTYPE": "CO",
+                    "LADOPT": null,
+                    "LASTUPDATE": null,
+                    "NAME": null,
+                    "NAMELSAD": null,
+                    "STCOFIPS": null
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "domains": {
+              "GSOURCE": {
+                "type": "inherited"
+              },
+              "JURISTYPE": {
+                "type": "inherited"
+              },
+              "LADOPT": {
+                "type": "inherited"
+              }
+            },
+            "id": "CI",
+            "name": "City",
+            "templates": [
+              {
+                "description": "",
+                "drawingTool": "esriFeatureEditToolPolygon",
+                "name": "City",
+                "prototype": {
+                  "attributes": {
+                    "AREASQMI": null,
+                    "GNIS": null,
+                    "GSOURCE": null,
+                    "JURISTYPE": "CI",
+                    "LADOPT": null,
+                    "LASTUPDATE": null,
+                    "NAME": null,
+                    "NAMELSAD": null,
+                    "STCOFIPS": null
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "useStandardizedQueries": true
+      },
+      "url": "https://vginmaps.vdem.virginia.gov/arcgis/rest/services/VA_Base_Layers/VA_Admin_Boundaries/FeatureServer/1"
+    },
+    {
+      "params": {
+        "distance": 50,
+        "f": "json",
+        "geometry": "{\"x\": -77.357007926644, \"y\": 38.853964296166, \"spatialReference\": {\"wkid\": 4326}}",
+        "geometryType": "esriGeometryPoint",
+        "inSR": "4326",
+        "outFields": "AREASQMI,GNIS,GSOURCE,JURISTYPE,LADOPT,LASTUPDATE,NAME,NAMELSAD,OBJECTID,STCOFIPS",
+        "resultRecordCount": 50,
+        "returnGeometry": "false",
+        "spatialRel": "esriSpatialRelIntersects",
+        "units": "esriSRUnit_Meter"
+      },
+      "response": {
+        "features": [
+          {
+            "attributes": {
+              "AREASQMI": 406.6227962,
+              "GNIS": "1480119",
+              "GSOURCE": "L",
+              "JURISTYPE": "CO",
+              "LADOPT": "Y",
+              "LASTUPDATE": 1722988800000,
+              "NAME": "Fairfax",
+              "NAMELSAD": "Fairfax County",
+              "OBJECTID": 29,
+              "STCOFIPS": "51059"
+            }
+          }
+        ],
+        "fields": [
+          {
+            "alias": "Calculated Square Miles",
+            "name": "AREASQMI",
+            "type": "esriFieldTypeDouble"
+          },
+          {
+            "alias": "GNIS Feature ID",
+            "length": 20,
+            "name": "GNIS",
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Geometry Source",
+            "length": 4,
+            "name": "GSOURCE",
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Jurisdiction Type",
+            "length": 2,
+            "name": "JURISTYPE",
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Local Data Adoption",
+            "length": 1,
+            "name": "LADOPT",
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Last Update",
+            "length": 8,
+            "name": "LASTUPDATE",
+            "type": "esriFieldTypeDate"
+          },
+          {
+            "alias": "Jurisdiction Name",
+            "length": 100,
+            "name": "NAME",
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Jurisdiction Full Name",
+            "length": 100,
+            "name": "NAMELSAD",
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "OBJECTID",
+            "name": "OBJECTID",
+            "type": "esriFieldTypeOID"
+          },
+          {
+            "alias": "State-County FIPS Code",
+            "length": 5,
+            "name": "STCOFIPS",
+            "type": "esriFieldTypeString"
+          }
+        ],
+        "geometryType": "esriGeometryPolygon",
+        "globalIdFieldName": "",
+        "objectIdFieldName": "OBJECTID",
+        "spatialReference": {
+          "latestWkid": 3857,
+          "wkid": 102100
+        }
+      },
+      "url": "https://vginmaps.vdem.virginia.gov/arcgis/rest/services/VA_Base_Layers/VA_Admin_Boundaries/FeatureServer/1/query"
+    },
+    {
+      "params": {
+        "f": "json",
+        "geometry": "{\"x\": -77.357007926644, \"y\": 38.853964296166, \"spatialReference\": {\"wkid\": 4326}}",
+        "geometryType": "esriGeometryPoint",
+        "inSR": "4326",
+        "outFields": "AREASQMI,GNIS,GSOURCE,LADOPT,LASTUPDATE,NAME,NAMELSAD,OBJECTID,STPLFIPS",
+        "resultRecordCount": 50,
+        "returnGeometry": "false",
+        "spatialRel": "esriSpatialRelIntersects"
+      },
+      "response": {
+        "features": [],
+        "geometryType": "esriGeometryPolygon",
+        "globalIdFieldName": "",
+        "objectIdFieldName": "OBJECTID",
+        "spatialReference": {
+          "latestWkid": 3857,
+          "wkid": 102100
+        }
+      },
+      "url": "https://vginmaps.vdem.virginia.gov/arcgis/rest/services/VA_Base_Layers/VA_Admin_Boundaries/FeatureServer/0/query"
+    },
+    {
+      "params": {
+        "f": "json"
+      },
+      "response": {
+        "advancedEditingCapabilities": {
+          "supportedApplyEditsUploadIDFormats": "JSON",
+          "supportedSqlFormatsInCalculate": [
+            "standard"
+          ],
+          "supportsApplyEditsbyUploadID": true,
+          "supportsAsyncApplyEdits": true
+        },
+        "advancedQueryAnalyticCapabilities": {
+          "supportsAsync": true,
+          "supportsLinearRegression": true,
+          "supportsPercentileAnalytic": true
+        },
+        "advancedQueryCapabilities": {
+          "supportsAdvancedQueryRelated": true,
+          "supportsCountDistinct": true,
+          "supportsCurrentUserQueries": true,
+          "supportsDistinct": true,
+          "supportsHavingClause": true,
+          "supportsLod": false,
+          "supportsOrderBy": true,
+          "supportsPagination": true,
+          "supportsPercentileStatistics": true,
+          "supportsQueryAnalytic": true,
+          "supportsQueryRelatedPagination": true,
+          "supportsQueryWithDatumTransformation": true,
+          "supportsQueryWithDistance": true,
+          "supportsQueryWithLodSR": false,
+          "supportsQueryWithResultType": true,
+          "supportsReturningGeometryCentroid": true,
+          "supportsReturningQueryExtent": true,
+          "supportsSqlExpression": true,
+          "supportsStatistics": true,
+          "supportsTrueCurve": true
+        },
+        "allowGeometryUpdates": true,
+        "allowTrueCurvesUpdates": true,
+        "archivingInfo": {
+          "startArchivingMoment": -1,
+          "supportsQueryWithHistoricMoment": false
+        },
+        "bigIntegerRestrictedTo53Bits": true,
+        "canScaleSymbols": false,
+        "capabilities": "Query",
+        "cimVersion": "3.3.0",
+        "copyrightText": "Virginia Geographic Information Network (VGIN), and the Census and Localities and Towns submitting data to the project",
+        "currentVersion": 11.3,
+        "dateFieldsTimeReference": {
+          "respectsDaylightSaving": false,
+          "timeZone": "UTC"
+        },
+        "datesInUnknownTimezone": false,
+        "defaultVisibility": true,
+        "description": "The VA_TOWN dataset is a feature class component of the Virginia Administrative Boundaries dataset from the Virginia Geographic Information Network (VGIN). VA_TOWN represents the best available town boundary information to VGIN.VGIN initially sought to develop an improved locality and town boundary dataset in late 2013, spurred by response of the Virginia Administrative Boundaries Workgroup community. The feature class initially started from an extraction of town features from the Census TIGER dataset for Virginia. VGIN solicited input from localities in Virginia through the Road Centerlines data submission process as well as through public forums such as the Virginia Administrative Boundaries Workgroup and VGIN listservs. Data received were analyzed and incorporated into the VA_TOWN feature class where locality data were a superior representation of town boundaries.",
+        "displayField": "NAME",
+        "drawingInfo": {
+          "labelingInfo": null,
+          "renderer": {
+            "symbol": {
+              "color": [
+                215,
+                194,
+                158,
+                255
+              ],
+              "outline": {
+                "color": [
+                  178,
+                  178,
+                  178,
+                  255
+                ],
+                "style": "esriSLSSolid",
+                "type": "esriSLS",
+                "width": 5
+              },
+              "style": "esriSFSSolid",
+              "type": "esriSFS"
+            },
+            "type": "simple"
+          },
+          "scaleSymbols": true,
+          "transparency": 50
+        },
+        "editFieldsInfo": null,
+        "extent": {
+          "spatialReference": {
+            "falseM": -100000,
+            "falseX": -20037700,
+            "falseY": -30241100,
+            "falseZ": -100000,
+            "latestWkid": 3857,
+            "mTolerance": 0.001,
+            "mUnits": 10000,
+            "wkid": 102100,
+            "xyTolerance": 0.001,
+            "xyUnits": 148923141.92838538,
+            "zTolerance": 0.001,
+            "zUnits": 10000
+          },
+          "xmax": -8377075.9549,
+          "xmin": -9254142.5727,
+          "ymax": 4762689.212300003,
+          "ymin": 4375432.339299999
+        },
+        "fields": [
+          {
+            "alias": "Shape.STArea()",
+            "defaultValue": null,
+            "domain": null,
+            "editable": false,
+            "modelName": "Shape.STArea()",
+            "name": "Shape__Area",
+            "nullable": true,
+            "required": true,
+            "type": "esriFieldTypeDouble"
+          },
+          {
+            "alias": "Shape.STLength()",
+            "defaultValue": null,
+            "domain": null,
+            "editable": false,
+            "modelName": "Shape.STLength()",
+            "name": "Shape__Length",
+            "nullable": true,
+            "required": true,
+            "type": "esriFieldTypeDouble"
+          },
+          {
+            "alias": "OBJECTID",
+            "defaultValue": null,
+            "domain": null,
+            "editable": false,
+            "modelName": "OBJECTID",
+            "name": "OBJECTID",
+            "nullable": false,
+            "type": "esriFieldTypeOID"
+          },
+          {
+            "alias": "State-Town FIPS Code",
+            "defaultValue": null,
+            "domain": null,
+            "editable": true,
+            "length": 10,
+            "modelName": "STPLFIPS",
+            "name": "STPLFIPS",
+            "nullable": true,
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "GNIS Feature ID",
+            "defaultValue": null,
+            "domain": null,
+            "editable": true,
+            "length": 20,
+            "modelName": "GNIS",
+            "name": "GNIS",
+            "nullable": true,
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Town Name",
+            "defaultValue": null,
+            "domain": null,
+            "editable": true,
+            "length": 100,
+            "modelName": "NAME",
+            "name": "NAME",
+            "nullable": true,
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Town Name Full",
+            "defaultValue": null,
+            "domain": null,
+            "editable": true,
+            "length": 100,
+            "modelName": "NAMELSAD",
+            "name": "NAMELSAD",
+            "nullable": true,
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Geometry Source",
+            "defaultValue": null,
+            "domain": {
+              "codedValues": [
+                {
+                  "code": "L",
+                  "name": "Local Government source"
+                },
+                {
+                  "code": "V",
+                  "name": "VGIN & Local Government source"
+                },
+                {
+                  "code": "T",
+                  "name": "U.S. Census Bureau (TIGER) source"
+                }
+              ],
+              "description": "Data Source used in State Feature Class",
+              "mergePolicy": "esriMPTDefaultValue",
+              "name": "GEOMETRY_SOURCE",
+              "splitPolicy": "esriSPTDefaultValue",
+              "type": "codedValue"
+            },
+            "editable": true,
+            "length": 4,
+            "modelName": "GSOURCE",
+            "name": "GSOURCE",
+            "nullable": true,
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Local Data Adoption",
+            "defaultValue": null,
+            "domain": {
+              "codedValues": [
+                {
+                  "code": "N",
+                  "name": "NO"
+                },
+                {
+                  "code": "Y",
+                  "name": "YES"
+                }
+              ],
+              "description": "Yes/No (Char)",
+              "mergePolicy": "esriMPTDefaultValue",
+              "name": "YN_CHAR",
+              "splitPolicy": "esriSPTDuplicate",
+              "type": "codedValue"
+            },
+            "editable": true,
+            "length": 1,
+            "modelName": "LADOPT",
+            "name": "LADOPT",
+            "nullable": true,
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Calculated Square Miles",
+            "defaultValue": null,
+            "domain": null,
+            "editable": true,
+            "modelName": "AREASQMI",
+            "name": "AREASQMI",
+            "nullable": true,
+            "type": "esriFieldTypeDouble"
+          },
+          {
+            "alias": "Last Update",
+            "defaultValue": null,
+            "domain": null,
+            "editable": true,
+            "length": 8,
+            "modelName": "LASTUPDATE",
+            "name": "LASTUPDATE",
+            "nullable": true,
+            "type": "esriFieldTypeDate"
+          }
+        ],
+        "geometryField": {
+          "alias": "Shape",
+          "defaultValue": null,
+          "domain": null,
+          "editable": true,
+          "modelName": "Shape",
+          "name": "Shape",
+          "nullable": true,
+          "type": "esriFieldTypeGeometry"
+        },
+        "geometryProperties": {
+          "shapeAreaFieldName": "Shape__Area",
+          "shapeLengthFieldName": "Shape__Length",
+          "units": "esriMeters"
+        },
+        "geometryType": "esriGeometryPolygon",
+        "globalIdField": "",
+        "hasAttachments": false,
+        "hasGeometryProperties": true,
+        "hasM": false,
+        "hasMetadata": true,
+        "hasZ": false,
+        "htmlPopupType": "esriServerHTMLPopupTypeAsHTMLText",
+        "id": 0,
+        "infoInEstimates": [
+          "extent",
+          "count"
+        ],
+        "isCoGoEnabled": false,
+        "isDataArchived": false,
+        "isDataBranchVersioned": false,
+        "isDataReplicaTracked": false,
+        "isDataVersioned": false,
+        "maxRecordCount": 2000,
+        "maxRecordCountFactor": 1,
+        "maxScale": 0,
+        "minScale": 0,
+        "name": "Virginia Towns",
+        "objectIdField": "OBJECTID",
+        "onlyAllowTrueCurveUpdatesByTrueCurveClients": true,
+        "ownershipBasedAccessControlForFeatures": null,
+        "parentLayer": null,
+        "preferredTimeReference": null,
+        "relationships": [],
+        "sourceSpatialReference": {
+          "falseM": 0,
+          "falseX": -20037700,
+          "falseY": -30241100,
+          "falseZ": 0,
+          "latestWkid": 3857,
+          "mTolerance": 0.001,
+          "mUnits": 1,
+          "wkid": 102100,
+          "xyTolerance": 0.001,
+          "xyUnits": 10000,
+          "zTolerance": 0.001,
+          "zUnits": 1
+        },
+        "standardMaxRecordCount": 4000,
+        "standardMaxRecordCountNoGeometry": 32000,
+        "subtypeField": "",
+        "supportedExportFormats": "sqlite,filegdb,shapefile,csv,geojson",
+        "supportedQueryFormats": "JSON, geoJSON, PBF",
+        "supportedSpatialRelationships": [
+          "esriSpatialRelIntersects",
+          "esriSpatialRelContains",
+          "esriSpatialRelCrosses",
+          "esriSpatialRelEnvelopeIntersects",
+          "esriSpatialRelIndexIntersects",
+          "esriSpatialRelOverlaps",
+          "esriSpatialRelTouches",
+          "esriSpatialRelWithin",
+          "esriSpatialRelRelation"
+        ],
+        "supportsASyncCalculate": true,
+        "supportsAdvancedQueries": true,
+        "supportsApplyEditsWithGlobalIds": false,
+        "supportsCalculate": true,
+        "supportsCoordinatesQuantization": true,
+        "supportsDatumTransformation": true,
+        "supportsExceedsLimitStatistics": true,
+        "supportsQuantizationEditMode": true,
+        "supportsRollbackOnFailureParameter": true,
+        "supportsStatistics": true,
+        "supportsValidateSQL": true,
+        "syncCanReturnChanges": false,
+        "templates": [
+          {
+            "description": "",
+            "drawingTool": "esriFeatureEditToolPolygon",
+            "name": "Virginia Towns",
+            "prototype": {
+              "attributes": {
+                "AREASQMI": null,
+                "GNIS": null,
+                "GSOURCE": null,
+                "LADOPT": null,
+                "LASTUPDATE": null,
+                "NAME": null,
+                "NAMELSAD": null,
+                "STPLFIPS": null
+              }
+            }
+          }
+        ],
+        "tileMaxRecordCount": 4000,
+        "type": "Feature Layer",
+        "typeIdField": "",
+        "types": [],
+        "useStandardizedQueries": true
+      },
+      "url": "https://vginmaps.vdem.virginia.gov/arcgis/rest/services/VA_Base_Layers/VA_Admin_Boundaries/FeatureServer/0"
+    },
+    {
+      "params": {
+        "distance": 50,
+        "f": "json",
+        "geometry": "{\"x\": -77.357007926644, \"y\": 38.853964296166, \"spatialReference\": {\"wkid\": 4326}}",
+        "geometryType": "esriGeometryPoint",
+        "inSR": "4326",
+        "outFields": "AREASQMI,GNIS,GSOURCE,LADOPT,LASTUPDATE,NAME,NAMELSAD,OBJECTID,STPLFIPS",
+        "resultRecordCount": 50,
+        "returnGeometry": "false",
+        "spatialRel": "esriSpatialRelIntersects",
+        "units": "esriSRUnit_Meter"
+      },
+      "response": {
+        "features": [],
+        "geometryType": "esriGeometryPolygon",
+        "globalIdFieldName": "",
+        "objectIdFieldName": "OBJECTID",
+        "spatialReference": {
+          "latestWkid": 3857,
+          "wkid": 102100
+        }
+      },
+      "url": "https://vginmaps.vdem.virginia.gov/arcgis/rest/services/VA_Base_Layers/VA_Admin_Boundaries/FeatureServer/0/query"
+    },
+    {
+      "params": {
+        "f": "json",
+        "geometry": "{\"x\": -77.359786171941, \"y\": 38.853133390622, \"spatialReference\": {\"wkid\": 4326}}",
+        "geometryType": "esriGeometryPoint",
+        "inSR": "4326",
+        "outFields": "AREASQMI,GNIS,GSOURCE,JURISTYPE,LADOPT,LASTUPDATE,NAME,NAMELSAD,OBJECTID,STCOFIPS",
+        "resultRecordCount": 50,
+        "returnGeometry": "false",
+        "spatialRel": "esriSpatialRelIntersects"
+      },
+      "response": {
+        "features": [
+          {
+            "attributes": {
+              "AREASQMI": 406.6227962,
+              "GNIS": "1480119",
+              "GSOURCE": "L",
+              "JURISTYPE": "CO",
+              "LADOPT": "Y",
+              "LASTUPDATE": 1722988800000,
+              "NAME": "Fairfax",
+              "NAMELSAD": "Fairfax County",
+              "OBJECTID": 29,
+              "STCOFIPS": "51059"
+            }
+          }
+        ],
+        "fields": [
+          {
+            "alias": "Calculated Square Miles",
+            "name": "AREASQMI",
+            "type": "esriFieldTypeDouble"
+          },
+          {
+            "alias": "GNIS Feature ID",
+            "length": 20,
+            "name": "GNIS",
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Geometry Source",
+            "length": 4,
+            "name": "GSOURCE",
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Jurisdiction Type",
+            "length": 2,
+            "name": "JURISTYPE",
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Local Data Adoption",
+            "length": 1,
+            "name": "LADOPT",
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Last Update",
+            "length": 8,
+            "name": "LASTUPDATE",
+            "type": "esriFieldTypeDate"
+          },
+          {
+            "alias": "Jurisdiction Name",
+            "length": 100,
+            "name": "NAME",
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Jurisdiction Full Name",
+            "length": 100,
+            "name": "NAMELSAD",
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "OBJECTID",
+            "name": "OBJECTID",
+            "type": "esriFieldTypeOID"
+          },
+          {
+            "alias": "State-County FIPS Code",
+            "length": 5,
+            "name": "STCOFIPS",
+            "type": "esriFieldTypeString"
+          }
+        ],
+        "geometryType": "esriGeometryPolygon",
+        "globalIdFieldName": "",
+        "objectIdFieldName": "OBJECTID",
+        "spatialReference": {
+          "latestWkid": 3857,
+          "wkid": 102100
+        }
+      },
+      "url": "https://vginmaps.vdem.virginia.gov/arcgis/rest/services/VA_Base_Layers/VA_Admin_Boundaries/FeatureServer/1/query"
+    },
+    {
+      "params": {
+        "distance": 50,
+        "f": "json",
+        "geometry": "{\"x\": -77.359786171941, \"y\": 38.853133390622, \"spatialReference\": {\"wkid\": 4326}}",
+        "geometryType": "esriGeometryPoint",
+        "inSR": "4326",
+        "outFields": "AREASQMI,GNIS,GSOURCE,JURISTYPE,LADOPT,LASTUPDATE,NAME,NAMELSAD,OBJECTID,STCOFIPS",
+        "resultRecordCount": 50,
+        "returnGeometry": "false",
+        "spatialRel": "esriSpatialRelIntersects",
+        "units": "esriSRUnit_Meter"
+      },
+      "response": {
+        "features": [
+          {
+            "attributes": {
+              "AREASQMI": 406.6227962,
+              "GNIS": "1480119",
+              "GSOURCE": "L",
+              "JURISTYPE": "CO",
+              "LADOPT": "Y",
+              "LASTUPDATE": 1722988800000,
+              "NAME": "Fairfax",
+              "NAMELSAD": "Fairfax County",
+              "OBJECTID": 29,
+              "STCOFIPS": "51059"
+            }
+          }
+        ],
+        "fields": [
+          {
+            "alias": "Calculated Square Miles",
+            "name": "AREASQMI",
+            "type": "esriFieldTypeDouble"
+          },
+          {
+            "alias": "GNIS Feature ID",
+            "length": 20,
+            "name": "GNIS",
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Geometry Source",
+            "length": 4,
+            "name": "GSOURCE",
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Jurisdiction Type",
+            "length": 2,
+            "name": "JURISTYPE",
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Local Data Adoption",
+            "length": 1,
+            "name": "LADOPT",
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Last Update",
+            "length": 8,
+            "name": "LASTUPDATE",
+            "type": "esriFieldTypeDate"
+          },
+          {
+            "alias": "Jurisdiction Name",
+            "length": 100,
+            "name": "NAME",
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "Jurisdiction Full Name",
+            "length": 100,
+            "name": "NAMELSAD",
+            "type": "esriFieldTypeString"
+          },
+          {
+            "alias": "OBJECTID",
+            "name": "OBJECTID",
+            "type": "esriFieldTypeOID"
+          },
+          {
+            "alias": "State-County FIPS Code",
+            "length": 5,
+            "name": "STCOFIPS",
+            "type": "esriFieldTypeString"
+          }
+        ],
+        "geometryType": "esriGeometryPolygon",
+        "globalIdFieldName": "",
+        "objectIdFieldName": "OBJECTID",
+        "spatialReference": {
+          "latestWkid": 3857,
+          "wkid": 102100
+        }
+      },
+      "url": "https://vginmaps.vdem.virginia.gov/arcgis/rest/services/VA_Base_Layers/VA_Admin_Boundaries/FeatureServer/1/query"
+    },
+    {
+      "params": {
+        "f": "json",
+        "geometry": "{\"x\": -77.359786171941, \"y\": 38.853133390622, \"spatialReference\": {\"wkid\": 4326}}",
+        "geometryType": "esriGeometryPoint",
+        "inSR": "4326",
+        "outFields": "AREASQMI,GNIS,GSOURCE,LADOPT,LASTUPDATE,NAME,NAMELSAD,OBJECTID,STPLFIPS",
+        "resultRecordCount": 50,
+        "returnGeometry": "false",
+        "spatialRel": "esriSpatialRelIntersects"
+      },
+      "response": {
+        "features": [],
+        "geometryType": "esriGeometryPolygon",
+        "globalIdFieldName": "",
+        "objectIdFieldName": "OBJECTID",
+        "spatialReference": {
+          "latestWkid": 3857,
+          "wkid": 102100
+        }
+      },
+      "url": "https://vginmaps.vdem.virginia.gov/arcgis/rest/services/VA_Base_Layers/VA_Admin_Boundaries/FeatureServer/0/query"
+    },
+    {
+      "params": {
+        "distance": 50,
+        "f": "json",
+        "geometry": "{\"x\": -77.359786171941, \"y\": 38.853133390622, \"spatialReference\": {\"wkid\": 4326}}",
+        "geometryType": "esriGeometryPoint",
+        "inSR": "4326",
+        "outFields": "AREASQMI,GNIS,GSOURCE,LADOPT,LASTUPDATE,NAME,NAMELSAD,OBJECTID,STPLFIPS",
+        "resultRecordCount": 50,
+        "returnGeometry": "false",
+        "spatialRel": "esriSpatialRelIntersects",
+        "units": "esriSRUnit_Meter"
+      },
+      "response": {
+        "features": [],
+        "geometryType": "esriGeometryPolygon",
+        "globalIdFieldName": "",
+        "objectIdFieldName": "OBJECTID",
+        "spatialReference": {
+          "latestWkid": 3857,
+          "wkid": 102100
+        }
+      },
+      "url": "https://vginmaps.vdem.virginia.gov/arcgis/rest/services/VA_Base_Layers/VA_Admin_Boundaries/FeatureServer/0/query"
+    }
+  ],
+  "recorded_at": "2026-08-29T15:36:00Z",
+  "rights": {
+    "note": "Recorded government-published responses; third-party content excluded from the repo's CC0 grant (DECISIONS.md 0011).",
+    "publisher": "Virginia Geographic Information Network (VGIN), part of the Virginia Department of Emergency Management",
+    "terms_url": "https://vgin.vdem.virginia.gov/"
+  },
+  "source_id": "va-vgin-address-geocoder",
+  "summary": {
+    "candidate_count": 2,
+    "known_address": "12000 Government Center Pkwy, Fairfax, VA",
+    "recorded_at": "2026-08-29"
+  }
+}

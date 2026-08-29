@@ -1,0 +1,66 @@
+# Statewide address locator from VGIN's Composite Locator service. Endpoint
+# and candidate fields verified live 2026-08-29 with a Fairfax government
+# address; tests replay that recorded response rather than mocking shape.
+id: va-vgin-address-geocoder
+name: Virginia Composite Address Locator (VGIN)
+jurisdiction: va
+
+publisher:
+  agency: Virginia Geographic Information Network (VGIN), part of the
+    Virginia Department of Emergency Management
+  authority_level: official_secondary
+
+domains: [geo]
+
+capabilities:
+  - id: address.resolve
+    tool_hint: geo.resolve_address
+
+adapter:
+  type: arcgis_geocoder
+  service_url: https://vginmaps.vdem.virginia.gov/arcgis/rest/services/Geocoding/VGIN_Composite_Locator/GeocodeServer
+  max_candidates: 5
+  min_score: 85
+
+access:
+  mode: anonymous
+  automation_status: public_api
+  terms_url: https://vgin.vdem.virginia.gov/
+  terms_notes: >
+    Anonymous ArcGIS GeocodeServer access confirmed live 2026-08-29. VGIN
+    publishes this as a statewide locator; use as screening evidence only and
+    route legal/address-sensitive conclusions to the responsible locality.
+    Re-review with the standard 12-month cadence.
+  terms_reviewed_at: "2026-08-29"
+  data_classification: open
+
+freshness:
+  expected_cadence: unknown
+  cadence_source: unknown
+  ttl_hint_seconds: 86400
+
+coverage:
+  geography: va
+  temporal: current
+  known_limitations:
+    - Address matches are locator candidates, not legal situs determinations.
+    - The service exposes no layer-level data vintage; only retrieval time is known.
+    - Candidate score is publisher-provided and should be shown, not treated as truth.
+
+authority_notes: >
+  VGIN is an official statewide aggregator, not the locality that assigns or
+  validates every situs address. This source is suitable for first-hop routing
+  to coordinates and then to jurisdiction resolution; parcel, zoning, and legal
+  determinations still come from the downstream authoritative source.
+
+health:
+  probe: geocoder_known_address
+  expect:
+    known_address: 12000 Government Center Pkwy, Fairfax, VA
+    min_score: 90
+
+lifecycle:
+  declared_state: active
+  added: "2026-08-29"
+  last_verified: "2026-08-29"
+  verified_by: hareesh

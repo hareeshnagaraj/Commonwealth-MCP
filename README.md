@@ -27,7 +27,7 @@ Where a locality publishes its own parcel layer, that layer and VGIN's statewide
 
 ### What does not work yet
 
-Addresses. There is no geocoder registered, so jurisdictions resolve from names, FIPS codes, and coordinates only. Twelve of Virginia's 133 localities have entries in the jurisdiction table (fourteen rows, counting the state itself and one town), so a coordinate anywhere in the state will place itself, but most places will report that the boundary source knows the government and this project cannot yet route queries to it. Zoning stops at two localities. Everything the design sketches for finance, infrastructure, environment, and people is unbuilt on purpose.
+Address geocoding is first-hop routing only: a VGIN statewide locator can return candidate coordinates, but address-sensitive legal conclusions still require the locality/source of record. Twelve of Virginia's 133 localities have entries in the jurisdiction table (fourteen rows, counting the state itself and one town), so a coordinate anywhere in the state will place itself, but most places will report that the boundary source knows the government and this project cannot yet route queries to it. Zoning stops at two localities. Everything the design sketches for finance, infrastructure, environment, and people is unbuilt on purpose.
 
 [backlog.md](backlog.md) is the ordered list of what comes next, and [KNOWN_SOURCE_QUIRKS.md](KNOWN_SOURCE_QUIRKS.md) records the things real government data does that its schemas do not predict.
 

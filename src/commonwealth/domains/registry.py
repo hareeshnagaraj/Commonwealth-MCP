@@ -402,8 +402,8 @@ REGISTRY_TOOLS.register(ToolSpec(
         "apply — read layered_authorities, do not assume the resolved leaf "
         "answers everything. Pass `query` OR lon/lat, never both. If the "
         "result carries candidates with requires_user_choice, present them "
-        "to the user and never pick one yourself. Not for street addresses "
-        "yet (no geocoding in this release)."),
+        "to the user and never pick one yourself. For street addresses, call "
+        "geo.resolve_address first; this tool accepts names, FIPS, or lon/lat."),
     toolset="discovery-min", contract_version="2", fn=resolve_jurisdiction))
 REGISTRY_TOOLS.register(ToolSpec(
     name="registry.search_sources",

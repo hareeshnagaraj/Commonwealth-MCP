@@ -134,6 +134,8 @@ DEMO_CALLS = [
     ("geo.find_zoning", {"jurisdiction": "Fairfax County",
                          "pin": "__SAMPLE_PIN__"},
      "Zoning via parcel-geometry intersection; screening warnings"),
+    ("geo.resolve_address", {"address": "12000 Government Center Pkwy, Fairfax, VA"},
+     "Address geocoding routes to a coordinate and then jurisdiction"),
     ("geo.find_parcel", {"jurisdiction": "Fairfax County",
                          "pin": "__NO_MATCH_PIN__"},
      "A clean empty: covered registry, no record"),
